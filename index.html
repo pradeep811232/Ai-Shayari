@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sayari Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body style="background: linear-gradient(-45deg, #EE7752, #E73C7E, #23A6D5, #23D5AB); background-size: 400% 400%; animation: gradientShift 15s ease infinite; position: relative; overflow: hidden;">
+<style>
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23000000" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="1" fill="url(%23g)"><animate attributeName="cx" values="20;80;20" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="20;80;20" dur="6s" repeatCount="indefinite"/></circle><circle cx="80" cy="80" r="1" fill="url(%23g)"><animate attributeName="cx" values="80;20;80" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="80;20;80" dur="8s" repeatCount="indefinite"/></circle><circle cx="50" cy="10" r="1.5" fill="url(%23g)"><animate attributeName="cy" values="10;90;10" dur="10s" repeatCount="indefinite"/></circle></svg>') no-repeat center center;
+  background-size: cover;
+  animation: float 20s linear infinite;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-100px) rotate(360deg); }
+}
+</style>
+    <div class="chat-container">
+        <h1><i class="fas fa-robot"></i> AI Sayari Chat</h1>
+        <div class="chat-box" id="chat-box"></div>
+        <div class="input-container">
+            <button id="emoji-button"><i class="far fa-smile"></i></button>
+            <button id="voice-button"><i class="fas fa-microphone"></i></button>
+            <input type="text" id="user-input" placeholder="Type your message...">
+            <button id="send-button"><i class="fas fa-sms"></i></button>
+        </div>
+        <div id="emoji-picker" class="emoji-picker">
+            <div class="emoji-picker-content">
+                <div class="emoji-category">
+                    <span class="emoji" data-emoji="😀">😀</span>
+                    <span class="emoji" data-emoji="😂">😂</span>
+                    <span class="emoji" data-emoji="😍">😍</span>
+                    <span class="emoji" data-emoji="🥰">🥰</span>
+                    <span class="emoji" data-emoji="😎">😎</span>
+                    <span class="emoji" data-emoji="🤔">🤔</span>
+                    <span class="emoji" data-emoji="😊">😊</span>
+                    <span class="emoji" data-emoji="👍">👍</span>
+                    <span class="emoji" data-emoji="👏">👏</span>
+                    <span class="emoji" data-emoji="🙏">🙏</span>
+                    <span class="emoji" data-emoji="❤️">❤️</span>
+                    <span class="emoji" data-emoji="🎉">🎉</span>
+                </div>
+            </div>
+        </div>
+        <div class="function-buttons">
+            <button id="clear-chat"><i class="fas fa-trash"></i> Clear Chat</button>
+            <button id="save-chat"><i class="fas fa-save"></i> Save Chat</button>
+        </div>
+    </div>
+    <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+    <button id="sign-in-button" onclick="window.location.href='login.html'"><i class="fas fa-user"></i> Sign In</button>
+    
+    <footer class="site-footer">
+        <p>&copy; 2025 AI Sayari Chat | Created by Pradeep kumar </p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
